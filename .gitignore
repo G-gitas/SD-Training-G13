@@ -1,0 +1,23 @@
+# 依赖与构建产物
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# 本地数据与密钥
+.env
+.env.*
+*.key
+*.sqlite
+*.sqlite-journal
+*.db
+data/
+
+# 临时文件
+.tmp/
+*.log
+.DS_Store
+Thumbs.db
+
+# 注意：docs/trace/ 不要忽略，轨迹是交付物
