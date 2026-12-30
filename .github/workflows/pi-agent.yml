@@ -1,7 +1,7 @@
 # Pi Agent —— GitHub Action 独立模板（项目级，与本机 Pi 安装无关）
 #
 # 本文件已按第 13 组实际情况替换模板占位符：
-#   - /pi 白名单用户名 = G-gitas（要加组员，在 if 里追加 github.actor == '用户名'）
+#   - /pi 白名单用户名 = G-gitas（郭明泽）、1xiao05（袁媛）
 #   - 模型 ID = glm-4.7-flash（与本机 ~/.pi/agent/models.json 的免费档一致）
 #   - provider = openai，token / base_url 均从 Secrets 注入，文件内无任何明文密钥
 #
@@ -36,7 +36,7 @@ jobs:
       (github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork == false) ||
       (github.event_name == 'issue_comment' &&
        startsWith(github.event.comment.body, '/pi ') &&
-       (github.actor == 'G-gitas' || github.actor == github.repository_owner))
+       (github.actor == 'G-gitas' || github.actor == '1xiao05' || github.actor == github.repository_owner))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
