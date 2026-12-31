@@ -2,8 +2,10 @@
 #
 # 本文件已按第 13 组实际情况替换模板占位符：
 #   - /pi 白名单用户名 = G-gitas（郭明泽）、1xiao05（袁媛）
-#   - 模型 ID = glm-4.7-flash（与本机 ~/.pi/agent/models.json 的免费档一致）
-#   - provider = openai，token / base_url 均从 Secrets 注入，文件内无任何明文密钥
+#   - 模型 ID = glm-4.7-flash（智谱免费档，袁媛本机确认）
+#   - provider = zhipu（自定义标识符；不能写 openai——openai 是 Pi 的内置 provider，
+#     模型目录里没有智谱模型，会报 "Model not found: openai/glm-4.7-flash"）
+#   - token / base_url 均从 Secrets 注入，文件内无任何明文密钥
 #
 # 剩余启用步骤：仓库 Settings → Secrets and variables → Actions → New repository secret
 #   API_KEY      = 智谱控制台的 API key（只在网页填，绝不写进仓库任何文件）
@@ -46,7 +48,7 @@ jobs:
       - uses: shaftoe/pi-coding-agent-action@v2
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          provider: openai
+          provider: zhipu
           model: glm-4.7-flash
           token: ${{ secrets.API_KEY }}
           base_url: ${{ secrets.API_BASE_URL }}
