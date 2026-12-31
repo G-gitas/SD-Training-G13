@@ -5,6 +5,8 @@
 #   - 模型 ID = glm-4.7-flash（智谱免费档，袁媛本机确认）
 #   - provider = zhipu（自定义标识符；不能写 openai——openai 是 Pi 的内置 provider，
 #     模型目录里没有智谱模型，会报 "Model not found: openai/glm-4.7-flash"）
+#   - 必须先写 ~/.pi/agent/models.json 注册 zhipu，api 协议名为 openai-completions
+#     （openai-chat 不是合法值，会报 "No API provider registered for api: openai-chat"）
 #   - token / base_url 均从 Secrets 注入，文件内无任何明文密钥
 #
 # 剩余启用步骤：仓库 Settings → Secrets and variables → Actions → New repository secret
@@ -64,7 +66,7 @@ jobs:
                 "models": [{
                   "id": "glm-4.7-flash",
                   "name": "GLM-4.7-Flash",
-                  "api": "openai-chat",
+                  "api": "openai-completions",
                   "contextWindow": 200000,
                   "maxTokens": 4096
                 }]
