@@ -45,6 +45,34 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
+
+      # 注册自定义 provider：智谱是 OpenAI 兼容端点，Pi 内置 provider 目录里没有它，
+      # 必须先用这个 step 把 zhipu 写进 ~/.pi/agent/models.json，action 才认得
+      # `provider: zhipu`。token / base_url 走 env 注入，避免 heredoc 里写死密钥。
+      - name: Configure custom LLM provider (zhipu)
+        env:
+          ZHIPU_API_KEY: ${{ secrets.API_KEY }}
+          ZHIPU_BASE_URL: ${{ secrets.API_BASE_URL }}
+        run: |
+          mkdir -p ~/.pi/agent
+          cat > ~/.pi/agent/models.json << EOF
+          {
+            "providers": {
+              "zhipu": {
+                "baseUrl": "$ZHIPU_BASE_URL",
+                "apiKey": "$ZHIPU_API_KEY",
+                "models": [{
+                  "id": "glm-4.7-flash",
+                  "name": "GLM-4.7-Flash",
+                  "api": "openai-chat",
+                  "contextWindow": 200000,
+                  "maxTokens": 4096
+                }]
+              }
+            }
+          }
+          EOF
+
       - uses: shaftoe/pi-coding-agent-action@v2
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
